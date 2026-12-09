@@ -34,11 +34,11 @@ The cleaned dataset was created from PG&E's GRIP data accessed through ArcGIS RE
 GRIP User Guide: https://www.pge.com/assets/pge/docs/about/doing-business-with-pge/pge-grip-user-guide.pdf
 
 The specific datasets used for this project are:
-- Distribution Planning Region (DRP) (https://services2.arcgis.com/mJaJSax0KPHoCNB6/ArcGIS/rest/services/DRPComplianceRelProd/FeatureServer)
+- Distribution Planning Region (DRP) [ArcGIS REST Link](https://services2.arcgis.com/mJaJSax0KPHoCNB6/ArcGIS/rest/services/DRPComplianceRelProd/FeatureServer)
     - Distribution Substations 
     - Feeder Detail 
     - Line Detail 
-- Limited Generation Profile (LGP) (https://services2.arcgis.com/mJaJSax0KPHoCNB6/ArcGIS/rest/services/LGP_API/FeatureServer)
+- Limited Generation Profile (LGP) [ArcGIS REST Link](https://services2.arcgis.com/mJaJSax0KPHoCNB6/ArcGIS/rest/services/LGP_API/FeatureServer)
     - Line Detail
 
 # Using this workspace 
