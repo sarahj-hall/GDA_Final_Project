@@ -26,6 +26,8 @@ The cleaned distribution dataset for San Jose is: `Data/Processed/San_Jose_Distr
 
 Each row represents a distribution line segment. 
 
+
+
 ## Input Data
 The cleaned dataset was created from PG&E's GRIP data accessed through ArcGIS REST Endpoints. GRIP provides distribution and transmission grid data, including attributes such as voltage, hosting capacity, load forecasts, and DER forecasts. 
 
