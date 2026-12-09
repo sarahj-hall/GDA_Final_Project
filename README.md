@@ -24,6 +24,8 @@ I include the network building notebook in this workspace. It has an overview of
 
 The cleaned distribution dataset for San Jose is: `Data/Processed/San_Jose_Distribution_Clean_Voltage.gpkg`
 
+This data was created.... 
+
 Each row represents a distribution line section (a distribution feeder is made of of many line sections). 
 
 | Variable Name | Description | Units
@@ -33,7 +35,8 @@ Each row represents a distribution line section (a distribution feeder is made o
 | SubstationId | Substation ID (5-digits) | n/a |
 | voltage_kv_clean | Rated voltage value  | kilovolt |
 | phase_cnt | Phase number (1-phase or 3-phase) | n/a |
-| voltage_src | Source for the cleaned voltage value (where `DRP_line` = the voltage was in the original data, `substation prefix group` = voltage filled from matched substation and feeder prefix ID, `substation layer` = voltage from matched substation ID) | n/a |
+| voltage_src | Source for the cleaned voltage value (where `DRP_line` = the voltage was in the original data, `substation prefix group` = voltage filled from matched substation and feeder prefix ID, and `substation layer` = voltage from matched substation ID) | n/a |
+| line_src | Source for the original line (where `DRP_line` = DRP line data, `LGP_line` = LGP line data) | n/a |
 | Division | Division of the PG&E Distribution Planning Region | n/a |
 | globalid | Unique line section ID | n/a |
 | geometry | spatially defined geometric polyline of the distribution line section | n/a |
