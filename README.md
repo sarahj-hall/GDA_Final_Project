@@ -14,19 +14,11 @@ I include the network building notebook in this workspace. It has an overview of
 
 # Workspace Structure
 
-- `Data/Raw` - original source datasets (created in `Data_Import.ipynb`, note these are not pushed to github due to size limitations)
-- `Data/Processed` - cleaned datasets used for analysis (created in `Data_Cleaning.ipynb`)
-- `Scripts/` - Jupyter notebooks for data import, cleaning, and exploration  
+- `Data/Raw` : original source datasets (created in `Data_Import.ipynb`, note these are not pushed to github due to size limitations)
+- `Data/Processed` : cleaned datasets used for analysis (created in `Data_Cleaning.ipynb`)
+- `Scripts/` : Jupyter notebooks for data import, cleaning, and exploration  
 
-| Folder / File | Description |
-|---|---|
-| `Data/Raw/` | Original source datasets. (created in `Data_Import.ipynb`, note these are not pushed to github due to size limitations) |
-| `Data/Processed/` | Cleaned datasets used for analysis (created in `Data_Cleaning.ipynb`) |
-| `Scripts/` | Notebooks for data import, cleaning, exploration, and network exploration. |
-| `environment.yml` | Conda environment definition used to install project dependencies. |
-| `README.md` | Project overview, setup instructions, and workflow. |
-
-# Data MetaData 
+# Dataset Overview 
 
 ## Cleaned Dataset
 
@@ -40,8 +32,8 @@ Each row represents a distribution line section (a distribution feeder is made o
 | FeederName | Unique feeder name (substation name + 4 digit feeder ID) | n/a |
 | SubstationId | Substation ID (5-digits) | n/a |
 | voltage_kv_clean | Rated voltage value  | kilovolt |
-| phase_cnt | Project overview, setup instructions, and workflow. | n/a |
-| voltage_src | Project overview, setup instructions, and workflow. | n/a |
+| phase_cnt | Phase number (1-phase or 3-phase) | n/a |
+| voltage_src | Source for the cleaned voltage value (where `DRP_line` = the voltage was in the original data, `substation prefix group` = voltage filled from matched substation and feeder prefix ID, `substation layer` = voltage from matched substation ID) | n/a |
 | Division | Division of the PG&E Distribution Planning Region | n/a |
 | globalid | Unique line section ID | n/a |
 | geometry | spatially defined geometric polyline of the distribution line section | n/a |
