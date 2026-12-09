@@ -1,5 +1,5 @@
 # GDA_Final_Project
-This workspace holds files for the final project in ENVIRON859 Geospatial Data Analytics at Duke University.
+This workspace holds files for the final project completed for ENVIRON859 Geospatial Data Analytics at Duke University.
 
 Completed by Sarah Hall
 sarah.j.hall@duke.edu
@@ -10,11 +10,40 @@ This project explores PG&E distirbution grid data provided through the Grid Reso
 
 The original goal was to create a network model of San Jose's distribution grid, which could be used in a future workflow exploring power outages and critical service access. Unfortunately, I ran into major connectivity issues when building the network model, so pivoted to exploring which parts of the grid are most exposed to climate hazards.
 
-I include the network building notebook in this workspace, because it is a building block towards a completed model, it just needs more troubleshooting. 
+I include the network building notebook in this workspace. It has an overview of the challenges I faced and the troubleshooting steps I intially tried. It still provides a basis for completing a network model in the future with more troubleshooting. 
 
 # Workspace Structure
 
-- 'Data/Raw' - original source datasets (generated from 'Data_Import.ipynb')
-- 'Data/Processed' - cleaned datasets used for analysis (generated from 'Data_Cleaning.ipynb')
-- 'Scripts/' - Jupyter notebooks for data import, cleaning, and exploration 
+- `Data/Raw` - original source datasets (created in `Data_Import.ipynb`, note these are not pushed to github due to size limitations)
+- `Data/Processed` - cleaned datasets used for analysis (created in `Data_Cleaning.ipynb`)
+- `Scripts/` - Jupyter notebooks for data import, cleaning, and exploration  
+
+# Data MetaData 
+
+## Cleaned Dataset
+
+The cleaned distribution dataset for San Jose is: `Data/Processed/San_Jose_Distribution_Clean_Voltage.gpkg`
+
+Each row represents a distribution line segment. 
+
+## Input Data
+The cleaned dataset was created from PG&E's GRIP data accessed through ArcGIS REST Endpoints. GRIP provides distribution and transmission grid data, including attributes such as voltage, hosting capacity, load forecasts, and DER forecasts. 
+
+GRIP User Guide: https://www.pge.com/assets/pge/docs/about/doing-business-with-pge/pge-grip-user-guide.pdf
+
+The specific datasets used for this project are:
+- Distribution Planning Region (DRP) (https://services2.arcgis.com/mJaJSax0KPHoCNB6/ArcGIS/rest/services/DRPComplianceRelProd/FeatureServer)
+    - Distribution Substations 
+    - Feeder Detail 
+    - Line Detail 
+- Limited Generation Profile (LGP) (https://services2.arcgis.com/mJaJSax0KPHoCNB6/ArcGIS/rest/services/LGP_API/FeatureServer)
+    - Line Detail
+
+# Using this workspace 
+
+1. Clone or download this repository
+2. Run `Data_Import.ipynb` to download the required raw datasets (selecting your desired district)
+3. Generate the cleaned dataset using `Data_Cleaning.ipynb`
+4. Create the exploratory outputs using the cleaned dataset in `.ipynb`
+
 
