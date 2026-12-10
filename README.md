@@ -1,7 +1,7 @@
-# GDA_Final_Project
+# PG&E Distribution Grid Analysis - GDA Final Project
 This workspace holds files for the final project completed for ENVIRON859 Geospatial Data Analytics at Duke University.
 
-Completed by Sarah Hall
+Completed by Sarah Hall /n
 sarah.j.hall@duke.edu
 Fall 2026
 
