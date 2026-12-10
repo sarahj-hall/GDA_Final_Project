@@ -8,23 +8,45 @@ Fall 2026
 # PG&E Distribution Grid Analysis 
 This project explores PG&E distirbution grid data provided through the Grid Resource Integration Portal (https://www.pge.com/assets/pge/docs/about/doing-business-with-pge/pge-grip-user-guide.pdf).
 
-The original goal was to create a network model of San Jose's distribution grid, which could be used in a future workflow exploring power outages and critical service access. Unfortunately, I ran into major connectivity issues when building the network model, so pivoted to exploring which parts of the grid are most exposed to climate hazards.
+The original goal was to create a network model of San Jose's distribution grid, which could be used in a future workflow exploring power outages and critical service access. Unfortunately, I ran into major connectivity issues when building the network model, so pivoted. My finished product is a complete geoprocessing workflow that can be used to extract distribution data from PG&E for a specific Division in California, creates a complete distribution grid dataset with cleaned missing voltages, and produces some exploratory figures and maps. 
 
 I include the network building notebook in this workspace. It has an overview of the challenges I faced and the troubleshooting steps I intially tried. It still provides a basis for completing a network model in the future with more troubleshooting. 
 
 # Workspace Structure
 
-- `Data/Raw` : original source datasets (created in `Data_Import.ipynb`, note these are not pushed to github due to size limitations)
-- `Data/Processed` : cleaned datasets used for analysis (created in `Data_Cleaning.ipynb`)
-- `Scripts/` : Jupyter notebooks for data import, cleaning, and exploration  
+- `Data/Raw` : original source datasets are exported here (note these are not pushed to github due to size limitations)
+- `Data/Processed` : cleaned datasets used for analysis are exported here
+- `Scripts/` : Jupyter notebooks for data import, cleaning, and exploration 
+    - `San_Jose`: Folder contains the data import and data exploration scripts used as v1 for the final geoprocessing workflow. Text commentary is specific to the San Jose dataset.
+    - `PGE_Distribution_Grid_Workflow`: Notebook with full geoprocessing workflow (final product)
+    - `Network_Building_Exploration`: Notebook with network building attempts, note that this is not a complete product
 
 # Dataset Overview 
 
+## Input Data
+The cleaned dataset was created from PG&E's GRIP data accessed through ArcGIS REST Endpoints. GRIP provides distribution and transmission grid data, including attributes such as voltage, hosting capacity, load forecasts, and DER forecasts. 
+
+GRIP User Guide: https://www.pge.com/assets/pge/docs/about/doing-business-with-pge/pge-grip-user-guide.pdf
+
+The specific datasets used for this project are:
+- Distribution Planning Region (DRP) : [ArcGIS REST Link](https://services2.arcgis.com/mJaJSax0KPHoCNB6/ArcGIS/rest/services/DRPComplianceRelProd/FeatureServer)
+    - Distribution Substations 
+    - Feeder Detail 
+    - Line Detail 
+- Limited Generation Profile (LGP): [ArcGIS REST Link](https://services2.arcgis.com/mJaJSax0KPHoCNB6/ArcGIS/rest/services/LGP_API/FeatureServer)
+    - Line Detail
+
 ## Cleaned Dataset
 
-The cleaned distribution dataset for San Jose is: `Data/Processed/San_Jose_Distribution_Clean_Voltage.gpkg`
+The cleaned distribution dataset for San Jose is stored: `Data/Processed/San_Jose_Distribution_Clean_Voltage.gpkg` 
 
-This data was created.... 
+The dataset was created:
+* Create complete line dataset:
+    * The base line data is from the DRP line dataset, and any missing feeders are filled in with the LGP data. The DRP feeder level dataset is used as a reference for the total number and specific set of feeders. 
+* Clean voltage data
+    * missing voltage data is filled in either using lines grouped by substation ID and feeder prefix or matching lines to substations using the substationID
+
+All cleaned datasets created through the workflow notebook will be saved here unless otherwise altered. Data dictionary applies across Divisions. 
 
 Each row represents a distribution line section (a distribution feeder is made of of many line sections). 
 
@@ -42,19 +64,6 @@ Each row represents a distribution line section (a distribution feeder is made o
 | geometry | spatially defined geometric polyline of the distribution line section | n/a |
 
 Spatially defined geometric polygon of the prescribed fire burn area
-
-## Input Data
-The cleaned dataset was created from PG&E's GRIP data accessed through ArcGIS REST Endpoints. GRIP provides distribution and transmission grid data, including attributes such as voltage, hosting capacity, load forecasts, and DER forecasts. 
-
-GRIP User Guide: https://www.pge.com/assets/pge/docs/about/doing-business-with-pge/pge-grip-user-guide.pdf
-
-The specific datasets used for this project are:
-- Distribution Planning Region (DRP) : [ArcGIS REST Link](https://services2.arcgis.com/mJaJSax0KPHoCNB6/ArcGIS/rest/services/DRPComplianceRelProd/FeatureServer)
-    - Distribution Substations 
-    - Feeder Detail 
-    - Line Detail 
-- Limited Generation Profile (LGP): [ArcGIS REST Link](https://services2.arcgis.com/mJaJSax0KPHoCNB6/ArcGIS/rest/services/LGP_API/FeatureServer)
-    - Line Detail
 
 # Using this workspace 
 
