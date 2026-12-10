@@ -1,14 +1,14 @@
 # PG&E Distribution Grid Analysis - GDA Final Project
 This workspace holds files for the final project completed for ENVIRON859 Geospatial Data Analytics at Duke University.
 
-Completed by Sarah Hall\ 
+Completed by Sarah Hall\
 sarah.j.hall@duke.edu\
 Fall 2026\
 
 # PG&E Distribution Grid Analysis 
 This project explores PG&E distirbution grid data provided through the Grid Resource Integration Portal (https://www.pge.com/assets/pge/docs/about/doing-business-with-pge/pge-grip-user-guide.pdf).
 
-The original goal was to create a network model of San Jose's distribution grid, which could be used in a future workflow exploring power outages and critical service access. Unfortunately, I ran into major connectivity issues when building the network model, so pivoted. My finished product is a complete geoprocessing workflow that can be used to extract distribution data from PG&E for a specific Division in California, creates a complete distribution grid dataset with cleaned missing voltages, and produces some exploratory figures and maps. 
+The original goal was to create a network model of San Jose's distribution grid, which could be used in a future workflow exploring power outages and critical service access. Unfortunately, I ran into major connectivity issues when building the network model, so pivoted. My finished product is a complete geoprocessing workflow that can be used to download distribution data from PG&E for a specific Division in California, create a complete distribution grid dataset with cleaned missing voltages, and produces summary figures and maps. 
 
 I include the network building notebook in this workspace. It has an overview of the challenges I faced and the troubleshooting steps I intially tried. It still provides a basis for completing a network model in the future with more troubleshooting. 
 
@@ -40,8 +40,8 @@ The specific datasets used for this project are:
 
 The cleaned distribution dataset for San Jose is stored: `Data/Processed/San_Jose_Distribution_Clean_Voltage.gpkg` 
 
-The dataset was created:
-* Create complete line dataset:
+The cleaned dataset was created:
+* Compile full distribution line dataset:
     * The base line data is from the DRP line dataset, and any missing feeders are filled in with the LGP data. The DRP feeder level dataset is used as a reference for the total number and specific set of feeders. 
 * Clean voltage data
     * missing voltage data is filled in either using lines grouped by substation ID and feeder prefix or matching lines to substations using the substationID
@@ -63,13 +63,19 @@ Each row represents a distribution line section (a distribution feeder is made o
 | globalid | Unique line section ID | n/a |
 | geometry | spatially defined geometric polyline of the distribution line section | n/a |
 
-Spatially defined geometric polygon of the prescribed fire burn area
-
 # Using this workspace 
 
-1. Clone or download this repository
-2. Run `Data_Import.ipynb` to download the required raw datasets (selecting your desired district)
-3. Generate the cleaned dataset using `Data_Cleaning.ipynb`
-4. Create the exploratory outputs using the cleaned dataset in `.ipynb`
+* Clone or download this repository
+* Create the conda environment from `environment.yml` & select this environment 
+* Run `PGE_Distribution_Grid_Workflow.ipynb` to execute the full workflow
+    * The notebook expects the same workspace structure (with Data and Scripts folders), so check the printed file paths before proceeding
+    * Run all cells & provide the input cells when prompted:
+        * **Division Name** Enter the PG&E Division name
+        * **Project CRS** Enter a valid EPSG code, that uses meters. 26910 was used for the San Jose example 
+    * Outputs will be the raw PG&E geopackages (saved to `Data/Raw`) and the cleaned distribution geopackage (saved to `Data/Processed`)
+* To process another division, restart the kernel and rerun the notebook from the beginning 
+
+# AI Notes
+
 
 
