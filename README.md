@@ -8,9 +8,9 @@ Fall 2026
 # PG&E Distribution Grid Analysis 
 This project explores PG&E distirbution grid data provided through the Grid Resource Integration Portal.
 
-The original goal was to create a network model of San Jose's distribution grid, which could be used in a future workflow exploring power outages and critical service access. Unfortunately, I ran into major connectivity issues when building the network model, so I pivoted due to time constraints. My finished product is a complete geoprocessing workflow that can be used to download distribution data from PG&E for a specific Division in California, create a complete distribution grid dataset with cleaned missing voltages, and produces summary figures and maps. 
+The original goal was to create a network model of San Jose's distribution grid, which could be used in a future workflow exploring power outages and critical service access. Unfortunately, I ran into major connectivity issues when building the network model, so I pivoted due to time constraints. My finished product is a complete geoprocessing workflow that can be used to download distribution data from PG&E for a specific Division in California, create a complete distribution grid dataset with cleaned missing voltages, and produces summary figures and maps. This project could be taken in many different paths, but one idea is to compile and compare summary statistics on all PG&E divisions. It would require tweaking my final workflow to run through it and capture results into a list.  
 
-I include the network building notebook in this workspace. It has an overview of the challenges I faced and the troubleshooting steps I intially tried. It still provides a basis for completing a network model in the future with more troubleshooting. 
+I still include the network building notebook in this workspace. It has an overview of the challenges I faced and the troubleshooting steps I intially tried. It also provides a basis for completing a network model in the future with more troubleshooting. 
 
 # Workspace Structure
 
@@ -77,5 +77,5 @@ Each row represents a distribution line section (a distribution feeder is made o
 
 # AI Notes
 
-
+AI (both Claude and ChatGPT) were used throughout this project for troubleshooting and code syntax. All code and outputs were reviewed before using any AI-generated suggestions. AI was used largely to support the graph network process.   
 
