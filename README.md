@@ -40,7 +40,7 @@ The specific datasets used for this project are:
 
 The cleaned distribution dataset for San Jose is stored: `Data/Processed/San_Jose_Distribution_Clean_Voltage.gpkg` 
 
-The cleaned dataset was created:
+Worflow:
 * Compile full distribution line dataset:
     * The base line data is from the DRP line dataset, and any missing feeders are filled in with the LGP data. The DRP feeder level dataset is used as a reference for the total number and specific set of feeders. 
 * Clean voltage data
@@ -75,7 +75,11 @@ Each row represents a distribution line section (a distribution feeder is made o
     * Outputs will be the raw PG&E geopackages (saved to `Data/Raw`) and the cleaned distribution geopackage (saved to `Data/Processed`)
 * To process another division, restart the kernel and rerun the notebook from the beginning 
 
+# Limitations
+
+This workflow was created for extracting San Jose distribution data. The workflow has been tested on other Divisions, but it will not perfectly clean every division. The voltage cleaning relies on their being sufficient substation voltage information, Divisions (like San Francisco) where a majority of substation voltage data is missing, will result in the cleaned dataset having higher percentages of missing voltage data. Always check the summary section for the final results.  
+
 # AI Notes
 
-AI (both Claude and ChatGPT) were used throughout this project for troubleshooting and code syntax. All code and outputs were reviewed before using any AI-generated suggestions. AI was used largely to support the graph network process.   
+AI (both Claude and ChatGPT) were used throughout this project for troubleshooting and code syntax (especially for making figures/maps). All code and outputs were reviewed before using any AI-generated suggestions. AI was also used heavily to support troubleshooting work on graph network process.   
 
