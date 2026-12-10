@@ -38,9 +38,12 @@ The specific datasets used for this project are:
 
 ## Cleaned Dataset
 
-The cleaned distribution dataset for San Jose is stored: `Data/Processed/San_Jose_Distribution_Clean_Voltage.gpkg` 
+Two cleaned datasets are already in the processed data folder. Running the workflow for other Divisions will add new geopackages to the folder as well. 
 
-Worflow:
+The cleaned distribution dataset for San Jose is stored: `Data/Processed/San_Jose_Distribution_Clean_Voltage.gpkg` 
+The cleaned distribution dataset for Central Coast is stored: `Data\Processed\Central_Coast_Distribution_Clean_Voltage.gpkg` 
+
+Workflow:
 * Compile full distribution line dataset:
     * The base line data is from the DRP line dataset, and any missing feeders are filled in with the LGP data. The DRP feeder level dataset is used as a reference for the total number and specific set of feeders. 
 * Clean voltage data
