@@ -8,18 +8,20 @@ Fall 2026
 # PG&E Distribution Grid Analysis 
 This project explores PG&E distirbution grid data provided through the Grid Resource Integration Portal.
 
-The original goal was to create a network model of San Jose's distribution grid, which could be used in a future workflow exploring power outages and critical service access. Unfortunately, I ran into major connectivity issues when building the network model, so I pivoted due to time constraints. My finished product is a complete geoprocessing workflow that can be used to download distribution data from PG&E for a specific Division in California, create a complete distribution grid dataset with cleaned missing voltages, and produces summary figures and maps. This project could be taken in many different paths, but one idea is to compile and compare summary statistics on all PG&E divisions. It would require tweaking my final workflow to run through it and capture results into a list.  
+The original goal was to create a network model of San Jose's distribution grid, which could be used in a future workflow exploring power outages and critical service access. Unfortunately, I ran into major connectivity issues when building the network model, so I pivoted due to time constraints. 
 
-I still include the network building notebook in this workspace. It has an overview of the challenges I faced and the troubleshooting steps I intially tried. It also provides a basis for completing a network model in the future with more troubleshooting. 
+My finished product is a complete geoprocessing workflow (`PGE_Distribution_Grid_Workflow.ipynb`) that can be used to download distribution data from PG&E for a specific Division in California, create a complete distribution grid dataset with cleaned missing voltages, and produces summary figures and maps. This project could be taken in many different paths in the future, but one idea is to compile and compare summary statistics on all PG&E divisions. It would require tweaking my final workflow to run through each division and capture results into a dataframe. The data cleaning process was also designed around San Jose, so there are other improvements that could be incorporated to improve success rates for other Districts.  
+
+I still include the network building notebook in this workspace. It has an overview of the challenges I faced and the troubleshooting steps I initially tried. It also provides a basis for completing a network model in the future with more troubleshooting. 
 
 # Workspace Structure
 
-- `Data/Raw` : original source datasets are exported here (note these are not pushed to github due to size limitations)
-- `Data/Processed` : cleaned datasets used for analysis are exported here
+- `Data/Raw` : Original source datasets are exported here (note these are not pushed to github due to size limitations)
+- `Data/Processed` : Cleaned datasets used for analysis are exported here
 - `Scripts/` : Jupyter notebooks for data import, cleaning, and exploration 
     - `San_Jose`: Folder contains the data import and data exploration scripts used as v1 for the final geoprocessing workflow. Text commentary is specific to the San Jose dataset.
-    - `PGE_Distribution_Grid_Workflow`: Notebook with full geoprocessing workflow (final product)
-    - `Network_Building_Exploration`: Notebook with network building attempts, note that this is not a complete product
+    - `PGE_Distribution_Grid_Workflow.ipynb`: Notebook with full geoprocessing workflow (final product)
+    - `Network_Building_Exploration.ipynb`: Notebook with network building attempts, note that this is not a complete product
 
 # Dataset Overview 
 
@@ -77,7 +79,7 @@ Each row represents a distribution line section (a distribution feeder is made o
 
 # Limitations
 
-This workflow was created for extracting San Jose distribution data. The workflow has been tested on other Divisions, but it will not perfectly clean every division. The voltage cleaning relies on their being sufficient substation voltage information, Divisions (like San Francisco) where a majority of substation voltage data is missing, will result in the cleaned dataset having higher percentages of missing voltage data. Always check the summary section for the final results.  
+This workflow was created for extracting San Jose distribution data. The workflow has been tested on other Divisions, but it will not perfectly clean every division. The voltage cleaning relies on their being sufficient substation voltage information, Divisions (like San Francisco) where a majority of substations are missing voltage data, will result in the cleaned dataset having higher percentages of missing voltage data. Always check the summary section for the final results.  
 
 # AI Notes
 
