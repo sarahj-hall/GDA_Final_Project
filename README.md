@@ -1,9 +1,9 @@
 # PG&E Distribution Grid Analysis - GDA Final Project
 This workspace holds files for the final project completed for ENVIRON859 Geospatial Data Analytics at Duke University.
 
-Completed by Sarah Hall /n
-sarah.j.hall@duke.edu
-Fall 2026
+Completed by Sarah Hall\ 
+sarah.j.hall@duke.edu\
+Fall 2026\
 
 # PG&E Distribution Grid Analysis 
 This project explores PG&E distirbution grid data provided through the Grid Resource Integration Portal (https://www.pge.com/assets/pge/docs/about/doing-business-with-pge/pge-grip-user-guide.pdf).
