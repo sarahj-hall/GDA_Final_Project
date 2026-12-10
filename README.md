@@ -12,7 +12,6 @@ The original goal was to create a network model of San Jose's distribution grid,
 
 My finished product is a complete geoprocessing workflow (`PGE_Distribution_Grid_Workflow.ipynb`) that can be used to download distribution data from PG&E for a specific Division in California, create a complete distribution grid dataset with cleaned missing voltages, and produces summary figures and maps. This tool makes it easier for users to access PG&E data, and to create a more complete dataset ready for future analysis. The resulting figures and interactive plots allow for a visualization of the completeness of the distribution grid data, and for users to quickly characterize the distribution infrastructure (where does infrastructure exist, how is it connected, what are the line voltages). Distribution grid data can be used in many different ways. This data could be connected with data on natural hazard exposures to quantify exposure, or connected to critical service access metrics to quantify what the relative importance of infrastructure to the community. Another future task could be to compile and compare summary statistics on all PG&E divisions. This would require tweaking my final workflow to run through each division and capture results into a dataframe. The data cleaning process was also designed around the San Jose Division, so there are other improvements that could be incorporated to improve cleaning success rates for other Districts.  
 
-
 # Workspace Structure
 
 - `Data/Raw` : Original source datasets are exported here (note these are not pushed to github due to size limitations)
@@ -79,6 +78,8 @@ Each row represents a distribution line section (a distribution feeder is made o
 # Limitations
 
 This workflow was created for extracting San Jose distribution data. The workflow has been tested on other Divisions, but it will not perfectly clean every division. The voltage cleaning relies on their being sufficient substation voltage information, Divisions (like San Francisco) where a majority of substations are missing voltage data, will result in the cleaned dataset having higher percentages of missing voltage data. Always check the summary section for the final results.  
+
+For my network model, next time I would start at a smaller scale, maybe with one or two feeders. Starting at a smaller scale would help me work through how to closer gaps in a way that is electrically logical. Ideally, I could try and build repair rules that could then be scaled to an entire division. However, it's also entirely possible that building a usefule network model isn't possible without more grid data, such as switches and transformer locations. Something I didn't really explore is if there are any tools in ArcGIS that could have helped with the topology, that could also be something to explore in the future. 
 
 # AI Notes
 
